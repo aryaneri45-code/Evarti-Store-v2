@@ -1,0 +1,707 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#56423a","on-error-container":"#93000a","primary-fixed-dim":"#ffb693","on-tertiary-fixed-variant":"#125131","surface-bright":"#fff8f6","secondary":"#9a442f","outline-variant":"#ddc1b5","on-primary":"#ffffff","on-tertiary-container":"#d1ffdc","on-primary-fixed-variant":"#7a3000","primary-fixed":"#ffdbcc","surface-dim":"#f3d3c6","primary":"#933b00","tertiary-fixed":"#b2f1c5","on-background":"#281810","secondary-fixed-dim":"#ffb4a3","on-secondary-fixed-variant":"#7b2e1b","on-surface":"#281810","secondary-container":"#ff9379","tertiary":"#266240","error":"#ba1a1a","tertiary-container":"#407b57","on-tertiary-fixed":"#002110","error-container":"#ffdad6","surface-variant":"#fcdcce","outline":"#8a7268","surface-container-high":"#ffe2d7","background":"#fff8f6","surface-container-lowest":"#ffffff","inverse-primary":"#ffb693","on-tertiary":"#ffffff","tertiary-fixed-dim":"#96d4aa","on-error":"#ffffff","surface-tint":"#9e4206","primary-container":"#b45219","inverse-surface":"#3f2c23","inverse-on-surface":"#ffede6","surface-container-highest":"#fcdcce","surface-container":"#ffeae1","on-secondary-container":"#772a18","surface-container-low":"#fff1eb","on-primary-container":"#fff0eb","on-secondary-fixed":"#3d0700","on-secondary":"#ffffff","surface":"#fff8f6","secondary-fixed":"#ffdad2","on-primary-fixed":"#351000"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"margin-mobile":"1.25rem","gutter":"1.5rem","space-md":"1rem","gutter-mobile":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","margin":"3rem","space-xl":"2.5rem","space-xs":"0.25rem"},fontFamily:{"headline-lg-mobile":["Newsreader"],"title-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-md":["Newsreader"],"headline-lg":["Newsreader"],"body-md":["Plus Jakarta Sans"],"display-lg-mobile":["Newsreader"],"body-sm":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"display-lg":["Newsreader"]},fontSize:{"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}],"title-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"0em","fontWeight":"500"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"display-lg-mobile":["38px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"display-lg":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between bg-surface-container-low"><div class="flex flex-col"><span class="font-headline-md text-headline-md text-primary tracking-tight leading-none">evarti atelier</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mt-space-xs">Backoffice Portal</span></div><span class="px-space-xs py-0.5 rounded-lg bg-surface-variant font-label-sm text-label-sm text-on-surface-variant font-title-md">v2.4</span></div><div class="px-space-lg py-space-sm"><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-tertiary font-title-md uppercase">Sistem Online &amp; Terenkripsi</span></div></div><nav class="flex flex-col gap-space-xs px-space-sm mt-space-sm" data-active-classes="bg-primary-container text-on-primary font-title-md"><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant font-title-md text-title-md hover:bg-surface-container hover:text-on-surface transition-colors" data-path="ringkasan-metrik" href="#"><span class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">insights</span><span>Ringkasan &amp; Metrik</span></span><span class="material-symbols-outlined text-[16px] opacity-40">chevron_right</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant font-title-md text-title-md hover:bg-surface-container hover:text-on-surface transition-colors" data-path="pengajuan-sewa-kamera" href="{{DATA:SCREEN:SCREEN_6}}"><span class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">photo_camera</span><span>Pengajuan Sewa Kamera</span></span><span class="px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-title-md">8 Baru</span></a><a aria-current="page" class="flex items-center justify-between px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary font-title-md" data-path="pesanan-produk-digital" href="{{DATA:SCREEN:SCREEN_4}}"><span class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">filter</span><span>Pesanan Produk Digital</span></span><span class="material-symbols-outlined text-[16px] opacity-40">chevron_right</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant font-title-md text-title-md hover:bg-surface-container hover:text-on-surface transition-colors" data-path="katalog-kamera-stok" href="#"><span class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Katalog Kamera &amp; Stok</span></span><span class="material-symbols-outlined text-[16px] opacity-40">chevron_right</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant font-title-md text-title-md hover:bg-surface-container hover:text-on-surface transition-colors" data-path="jadwal-booth" href="#"><span class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span>Jadwal Booth</span></span><span class="material-symbols-outlined text-[16px] opacity-40">chevron_right</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant font-title-md text-title-md hover:bg-surface-container hover:text-on-surface transition-colors" data-path="pengaturan-audit-log" href="#"><span class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">security</span><span>Pengaturan &amp; Audit Log</span></span><span class="material-symbols-outlined text-[16px] opacity-40">chevron_right</span></a></nav></div><div class="p-space-md bg-surface-container-low"><div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface">Kurator Admin</span><span class="font-label-sm text-label-sm text-on-surface-variant">Jakarta Selatan</span></div></div><a class="p-space-xs text-on-surface-variant hover:text-error transition-colors" data-path="keluar" href="#" title="Keluar Cepat"><span class="material-symbols-outlined text-[20px]">logout</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container"><span class="material-symbols-outlined text-[16px] text-tertiary">verified_user</span><span class="font-label-sm text-label-sm text-on-surface font-title-md">SSL 256-Bit TLS</span></div><div class="hidden lg:flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Server Studio Senayan: Aktif (18ms)</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg bg-surface-container-low"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface">Halo, Kurator Admin</span><span class="font-label-sm text-label-sm text-tertiary font-title-md">Level Akses: Superadmin</span></div></div><a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high text-on-surface hover:bg-error hover:text-on-error transition-colors font-title-md text-body-sm" data-path="keluar" href="{{DATA:SCREEN:SCREEN_2}}"><span class="material-symbols-outlined text-[18px]">power_settings_new</span><span>Keluar</span></a></div></header><main class="relative pt-16 w-full min-h-screen bg-surface px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- System Diagnostic Ribbon -->
+<div class="mb-space-lg rounded-lg bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-title-md">Webhook Midtrans Production</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">(Uptime 99.98% • Signature SHA512 Terverifikasi)</span>
+</div>
+<span class="hidden md:inline text-outline-variant font-light">|</span>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">forward_to_inbox</span>
+<span class="font-body-sm text-body-sm">SMTP Gateway: <span class="text-on-surface font-title-md">Terkoneksi</span> (Queue: 0 antrean pending)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">sync</span>
+<span>Sinkronisasi Otomatis: <strong class="text-on-surface">5 detik lalu</strong></span>
+</div>
+</div>
+<!-- Editorial Section Title & Context Header -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-title-md">Dokumentasi &amp; Pemenuhan Digital</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FR-2.3 • FR-2.4 • FR-2.7 • FR-7.2</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Manajemen Pesanan Produk Digital</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-space-xs">
+        Monitoring transaksi instan via Midtrans (Snap/QRIS/Virtual Account), pengiriman otomatis secure token tautan unduhan via email, serta utilitas pemulihan tautan (<em class="italic font-serif">resend download link</em>) untuk pembeli tamu.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm self-start lg:self-end">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-variant text-primary font-title-md text-body-sm transition-colors shadow-sm" onclick="openManualResendModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">outgoing_mail</span>
+<span>Kirim Tautan Manual</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-md text-body-sm transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+<span>Ekspor Transaksi (.CSV)</span>
+</button>
+</div>
+</div>
+<!-- 4-Card Bento KPI Metric Deck -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Revenue -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-primary-fixed/30 pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Omzet Digital Bulan Ini</span>
+<span class="material-symbols-outlined text-primary text-[20px]">payments</span>
+</div>
+<div class="mt-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-serif">Rp14.850.000</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md text-tertiary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+          +18.4%
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">vs bulan lalu (Rp12.54M)</span>
+</div>
+</div>
+<!-- Card 2: Settlement Count -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Pesanan Berhasil / Lunas</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">task_alt</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-serif">412</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Transaksi</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary bg-tertiary-fixed/40 px-2 py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          100% Email Tautan Terkirim
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rata-rata 1.2s</span>
+</div>
+</div>
+<!-- Card 3: Pending Orders -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Menunggu Pembayaran</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">pending_actions</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-secondary tracking-tight font-serif">5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Menunggu Midtrans Snap</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[12px]">timer</span>
+          Expired dalam 15 mnt
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rp144.000 pipeline</span>
+</div>
+</div>
+<!-- Card 4: Resend Requests -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Kirim Ulang Link (FR-2.7)</span>
+<span class="material-symbols-outlined text-primary text-[20px]">mark_email_read</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-serif">2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tiket Hari Ini</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary bg-surface-container px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px] text-tertiary">check</span>
+          Selesai Otomatis via Token
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">0 antrean manual</span>
+</div>
+</div>
+</div>
+<!-- Search, Filter & View Controls -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm mb-space-lg">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Field -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-outline">search</span>
+<input class="w-full pl-10 pr-space-md py-space-sm rounded-lg bg-surface-container-low text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-colors" id="orderSearchInput" placeholder="Cari berdasarkan ID Pesanan (#EVR-DIG-...), Email Tamu, atau Nama..." type="text">
+</div>
+<!-- Filters & Actions -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Category Filter -->
+<div class="relative">
+<select class="appearance-none pl-space-md pr-8 py-space-sm rounded-lg bg-surface-container-low text-body-sm text-on-surface font-title-md focus:outline-none cursor-pointer">
+<option value="all">Semua Kategori Produk</option>
+<option value="preset">Preset Lightroom (.DNG/.XMP)</option>
+<option value="guide">iPhone Aesthetic Guide (PDF)</option>
+<option value="digicam">Digicam Color Recipes</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[16px] pointer-events-none text-outline">expand_more</span>
+</div>
+<!-- Payment Status Filter -->
+<div class="relative">
+<select class="appearance-none pl-space-md pr-8 py-space-sm rounded-lg bg-surface-container-low text-body-sm text-on-surface font-title-md focus:outline-none cursor-pointer">
+<option value="all">Status: Semua Pembayaran</option>
+<option selected="" value="settlement">Settlement (Lunas)</option>
+<option value="pending">Pending / Menunggu Snap</option>
+<option value="expire">Expire / Batal</option>
+<option value="refund">Refunded</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[16px] pointer-events-none text-outline">expand_more</span>
+</div>
+<!-- Date Sort -->
+<div class="relative">
+<select class="appearance-none pl-space-md pr-8 py-space-sm rounded-lg bg-surface-container-low text-body-sm text-on-surface font-title-md focus:outline-none cursor-pointer">
+<option value="latest">Terbaru Pertama</option>
+<option value="oldest">Terlama</option>
+<option value="highest">Nilai Tertinggi</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[16px] pointer-events-none text-outline">tune</span>
+</div>
+<button class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Muat Ulang Data" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Active Filter Tags Ribbon -->
+<div class="mt-space-sm pt-space-xs flex items-center gap-space-xs flex-wrap font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Filter aktif:</span>
+<span class="inline-flex items-center gap-1 bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-lg">
+        Settlement (Lunas)
+        <span class="material-symbols-outlined text-[13px] cursor-pointer hover:text-error">close</span>
+</span>
+<span class="inline-flex items-center gap-1 bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-lg">
+        Semua Kategori
+        <span class="material-symbols-outlined text-[13px] cursor-pointer hover:text-error">close</span>
+</span>
+<button class="text-primary hover:underline ml-space-xs font-title-md">Reset Filter</button>
+</div>
+</div>
+<!-- Main Split Layout: Orders Table & Interactive Inspector Drawer -->
+<div class="grid grid-cols-1 2xl:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Table Column (Spans 8 columns on large screens) -->
+<div class="2xl:col-span-8 flex flex-col">
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header Meta -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-on-surface">Daftar Transaksi Midtrans &amp; Token Unduhan</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">4 Transaksi Tampil</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Diperbarui realtime via SSE</span>
+</div>
+<!-- Table Stream -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/60 text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-lg">ID Pesanan &amp; Waktu</th>
+<th class="py-space-md px-space-md">Pelanggan (Checkout Tamu)</th>
+<th class="py-space-md px-space-md">Item Digital</th>
+<th class="py-space-md px-space-md">Nominal &amp; Bayar</th>
+<th class="py-space-md px-space-md">Status &amp; Token Unduh</th>
+<th class="py-space-md px-space-lg text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1: Selected / Active Row (QRIS - Full Success) -->
+<tr class="bg-primary-fixed/15 hover:bg-primary-fixed/25 transition-colors cursor-pointer group" onclick="selectOrder('EVR-DIG-2026-1049')">
+<td class="py-space-md px-space-lg align-top">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-title-md text-title-md text-primary tracking-tight">#EVR-DIG-2026-1049</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">8 menit lalu • 14:32 WIB</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Snap QRIS</span>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface">Sarah Amanda</span>
+<span class="font-body-sm text-body-sm text-primary underline decoration-primary/40">sarah.amanda@gmail.com</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">+62 821-4455-6677</span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Sample visual mockup of warm nostalgia lightroom preset packaging with warm amber tones and analog film grain aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHfuRSFQG8NtR_LvD-L1LDLSzzqfxXvV7weJ9-5mhRaiHpsKEKi2V6-xkdWcESOobYKm6y00Je3Xsfde9sbZxvOHnHzzkQjADR0kwfbO3TNeF6pTso5xgNc8AkY3_AlDyFSZNYJ7X8Vqm3ALBTNWz1XYbf8ghALskPcm0JXHhwDfostHKqFbY8lusY7HoyQ9xle-BlhoVMfLFSLJbP3nkyOrhmNOivE6hzfP-pQmc">
+</div>
+<div class="min-w-0">
+<span class="font-title-md text-body-sm text-on-surface truncate block">Warm Nostalgia Preset Pack</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mobile (.DNG) + Desktop (.XMP)</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-semibold">Rp35.000</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                      Midtrans Verified
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Settlement / Lunas
+                    </span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary-container">
+<span class="material-symbols-outlined text-[14px]">token</span>
+                      Token Aktif (3x Unduh Sisa)
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-lg align-top text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-variant text-primary" onclick="event.stopPropagation(); triggerQuickResend('sarah.amanda@gmail.com', '#EVR-DIG-2026-1049')" title="Kirim Ulang Email Tautan" type="button">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+</button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-label-sm" onclick="event.stopPropagation(); selectOrder('EVR-DIG-2026-1049')" type="button">
+                      Inspeksi
+                    </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: GoPay - Single Download Done -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer" onclick="selectOrder('EVR-DIG-2026-1048')">
+<td class="py-space-md px-space-lg align-top">
+<span class="font-title-md text-title-md text-on-surface tracking-tight">#EVR-DIG-2026-1048</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">24 menit lalu • 14:16 WIB</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">GoPay Instant</span>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface">Dimas Setiawan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">dimas.setia@yahoo.com</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">+62 813-8899-0012</span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cover layout of iPhone Aesthetic Photography and Tone Guide ebook with crisp editorial serif typography and minimalist gallery grid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF5nM8DoaUC0Y3QFpmjmrSjpQrQV7Gx5BYx10l7Q7J1ES_10RDuaQtD4_VRMZShKvptmEzAhpNVm7_dwfOtjSHW_ttB6rnN_CcA3mGMEsJob-YLcib4xWsE4wWw9bQVq0EB3DUATbFXAi7Ck7VTod7_3gDlS8dugvFMUIjm72wOppyXKSbMlfexjrWRgqHShJ-GMqRN789N1EBn8bm-UmTDooAYtyS8yyWXB7QmQo">
+</div>
+<div class="min-w-0">
+<span class="font-title-md text-body-sm text-on-surface truncate block">iPhone Aesthetic Guide</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">E-Book PDF (45 Halaman)</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-semibold">Rp29.000</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+                      Lunas
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Settlement
+                    </span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">cloud_done</span>
+                      1x Telah Diunduh (2 Sisa)
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-lg align-top text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-variant text-primary" onclick="event.stopPropagation(); triggerQuickResend('dimas.setia@yahoo.com', '#EVR-DIG-2026-1048')" title="Kirim Ulang Email Tautan" type="button">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+</button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-label-sm" onclick="event.stopPropagation(); selectOrder('EVR-DIG-2026-1048')" type="button">
+                      Inspeksi
+                    </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: BCA VA - Waiting Payment -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer" onclick="selectOrder('EVR-DIG-2026-1047')">
+<td class="py-space-md px-space-lg align-top">
+<span class="font-title-md text-title-md text-on-surface tracking-tight">#EVR-DIG-2026-1047</span>
+<span class="font-body-sm text-body-sm text-secondary block mt-0.5">1 jam lalu • 13:40 WIB</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">BCA Virtual Account</span>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface">Maya Kartika</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">mayakartika@outlook.com</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">+62 856-7788-9900</span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cover artwork for vintage digital camera color recipes and color styling manual in earthy muted hues" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0FbZJDEZi9OEonXKFD2VlpEn2JkQX8Dt8do46IUgVqX7u123YAA8YNgdUq3HxSNRx4PczAOCL7xfyJhp6gyoOLMM6Z1IkCqDpzrSte2d3wVhgftcOa2lYcQlLAcY8iTNSx3XG8iCHaWjTee2wrSMtLEUvkAkCEIDQGRXs34Mlsf6iSHTosT6dh7gDzfGVLr_hDA2lIydZBKkwXlg5K9oCCcS2mmprEDjWYcMmvNc">
+</div>
+<div class="min-w-0">
+<span class="font-title-md text-body-sm text-on-surface truncate block">Retro Digicam Recipe Manual</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PDF Guide + Setup Video</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-semibold">Rp25.000</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[13px]">hourglass_top</span>
+                      VA: 801129983719
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Menunggu Pembayaran
+                    </span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+                      Menunggu Settlement
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-lg align-top text-right"><div class="flex items-center justify-end gap-1"><button class="px-2 py-1 rounded bg-secondary-container hover:bg-secondary text-on-secondary font-title-md text-label-sm flex items-center gap-1 shadow-sm transition-colors" onclick="event.stopPropagation(); openMidtransConfirmModal('EVR-DIG-2026-1047', 'Maya Kartika', 'mayakartika@outlook.com', 'Retro Digicam Recipe Manual', 'Rp25.000', 'BCA Virtual Account (801129983719)')" title="Konfirmasi Status Midtrans" type="button"><span class="material-symbols-outlined text-[15px]">verified</span><span>Konfirmasi Bayar</span></button><button class="p-1.5 rounded hover:bg-surface-variant text-on-surface-variant" onclick="event.stopPropagation(); openMidtransConfirmModal('EVR-DIG-2026-1047', 'Maya Kartika', 'mayakartika@outlook.com', 'Retro Digicam Recipe Manual', 'Rp25.000', 'BCA Virtual Account (801129983719)')" title="Sinkronkan Midtrans Manual" type="button"><span class="material-symbols-outlined text-[18px]">sync</span></button><button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-label-sm" onclick="event.stopPropagation(); selectOrder('EVR-DIG-2026-1047')" type="button">Inspeksi</button></div></td>
+</tr>
+<!-- Row 4: ShopeePay - Quota Reached -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer" onclick="selectOrder('EVR-DIG-2026-1044')">
+<td class="py-space-md px-space-lg align-top">
+<span class="font-title-md text-title-md text-on-surface tracking-tight">#EVR-DIG-2026-1044</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">3 jam lalu • 11:55 WIB</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">ShopeePay</span>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface">Rizky Ramadhan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">rizky.r@gmail.com</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">+62 812-9900-1122</span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cover aesthetic for cinematic muted tones lightroom presets showcasing warm olive and terracotta portrait shades" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlGw87j_heEgPsAS6bDxkkGukvJtHRUh4dBFh3GMC2u9FZmvSKNKywBiUtU9CyUgpjlUbsLoJ_-wtPqZHPGgQDOk99NOEkpZK_UwXW_tYAiBE8PcAIFzoOjOKPnuaT0FWkWGONSJGS0FZo5J8IFesi5yoBDZ7LwngjbFvQSp-nG3z0bBReznjT81rPamXooVVmr2rL9GfLTqL56L5uQ95lHhJ6aEyU0bR6ki6WhuQ">
+</div>
+<div class="min-w-0">
+<span class="font-title-md text-body-sm text-on-surface truncate block">Cinematic Muted Tones</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Preset Pack (.DNG + .XMP)</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-semibold">Rp35.000</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                      Settlement
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                      Kuota Unduh Habis
+                    </span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error">
+<span class="material-symbols-outlined text-[14px]">block</span>
+                      3/3 Kuota Maksimal Digunakan
+                    </span>
+</div>
+</td>
+<td class="py-space-md px-space-lg align-top text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-space-xs py-1 rounded bg-secondary-container hover:bg-secondary text-on-secondary font-title-md text-label-sm flex items-center gap-1" onclick="event.stopPropagation(); resetDownloadQuota('#EVR-DIG-2026-1044')" title="Beri Tambahan Kuota Unduhan" type="button">
+<span class="material-symbols-outlined text-[14px]">restart_alt</span>
+                      +2 Kuota
+                    </button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-label-sm" onclick="event.stopPropagation(); selectOrder('EVR-DIG-2026-1044')" type="button">
+                      Inspeksi
+                    </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination & Counter -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Menampilkan <strong class="text-on-surface">1 - 4</strong> dari total <strong class="text-on-surface">412 pesanan</strong>
+</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="px-space-sm py-1 rounded bg-primary text-on-primary font-title-md text-label-sm">1</span>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-label-sm">2</button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-label-sm">3</button>
+<span class="text-on-surface-variant px-1 font-label-sm text-label-sm">...</span>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-label-sm">42</button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Inspector Drawer Column (Spans 4 columns on large screens) -->
+<div class="2xl:col-span-4 flex flex-col gap-space-md">
+<!-- Primary Inspection Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-title-md">Inspeksi Token &amp; Webhook</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight mt-1 font-serif" id="inspectedOrderId">#EVR-DIG-2026-1049</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">Settlement 200 OK</span>
+</div>
+<!-- Token Security Specs -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Midtrans TX ID:</span>
+<span class="font-mono text-label-sm text-on-surface select-all">midtrans-evarti-9982736412</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Hashed Token:</span>
+<span class="font-mono text-label-sm text-primary select-all">tok_live_7fa83b9c02e1...</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Batas Unduhan:</span>
+<span class="font-title-md text-label-sm text-on-surface">3 dari 3 tersisa</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Kedaluwarsa Token:</span>
+<span class="font-title-md text-label-sm text-secondary">72 Jam (12 Nov 2026, 14:32)</span>
+</div>
+</div>
+<!-- Token Direct Access Test -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Tautan Unduhan Aman Tamu (Signed URL):</label>
+<div class="flex items-center gap-space-xs">
+<input class="w-full bg-surface-container-low px-space-sm py-1.5 rounded text-label-sm font-mono text-on-surface truncate select-all focus:outline-none" readonly="" type="text" value="https://evarti.id/download?token=tok_live_7fa83b9c02e190ba32ff881">
+<button class="px-space-sm py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-primary font-title-md text-label-sm shrink-0 flex items-center gap-1" onclick="copyDownloadLink()" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span id="copyBtnText">Salin</span>
+</button>
+</div>
+</div>
+<!-- Resend to Alternative Email Form (Guest Checkout Rescue FR-2.7) -->
+<div class="pt-space-md border-t border-surface-container flex flex-col gap-space-sm">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">forward_to_inbox</span>
+<span class="font-title-md text-title-md">Kirim Ulang Tautan (Guest Rescue)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Gunakan opsi ini jika pelanggan salah memasukkan alamat email atau email konfirmasi masuk ke folder spam.
+          </p>
+<form class="flex flex-col gap-space-sm mt-1" onsubmit="handleResendForm(event)">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Kirim Ke Alamat Email Baru / Alternatif:</label>
+<input class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest" id="resendRecipientEmail" required="" type="email" value="sarah.amanda@gmail.com">
+</div>
+<div class="flex items-center gap-space-xs">
+<input class="rounded text-primary focus:ring-0" id="resetExpireCheck" type="checkbox">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="resetExpireCheck">
+                Reset masa berlaku token ke 72 jam penuh
+              </label>
+</div>
+<button class="w-full py-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-md text-body-sm transition-colors flex items-center justify-center gap-space-xs mt-1 shadow-sm" id="sendResendBtn" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Kirimkan Email Tautan Sekarang</span>
+</button>
+</form>
+<div class="hidden p-space-sm rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-space-xs" id="resendSuccessAlert">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span>Tautan unduhan baru berhasil dikirim via SMTP ke surel tujuan!</span>
+</div>
+</div>
+<!-- Audit Trail / Webhook Payload Accordion -->
+<div class="pt-space-sm border-t border-surface-container">
+<details class="group cursor-pointer">
+<summary class="flex items-center justify-between font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface select-none">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">code</span>
+                Webhook Payload Log (Midtrans Snap)
+              </span>
+<span class="material-symbols-outlined text-[16px] group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-space-sm p-space-sm rounded bg-surface-container font-mono text-[11px] text-on-surface-variant overflow-x-auto leading-relaxed">
+<pre>{
+  "transaction_status": "settlement",
+  "order_id": "EVR-DIG-2026-1049",
+  "gross_amount": "35000.00",
+  "payment_type": "qris",
+  "transaction_id": "midtrans-evarti-9982736412",
+  "status_code": "200",
+  "signature_key": "9a38f...sha512 verified",
+  "token_dispatched": true,
+  "smtp_delivery": "smtp.gmail.relay - 250 OK"
+}</pre>
+</div>
+</details>
+</div>
+</div>
+<!-- Quick Delivery Policy / Helper Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5">policy</span>
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-semibold">Kebijakan Token Digital Atelier</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Sesuai PRD v1.4 FR-2.4: Tiap pembelian mencakup hak unduh 3 kali dalam jendela waktu 72 jam. Admin berhak mereset limit jika pembeli mengalami kendala koneksi perangkat.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Manual Resend Modal Overlay (FR-2.7 Utility) -->
+<div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-space-md" id="manualResendModal">
+<div class="bg-surface-container-lowest max-w-lg w-full rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200">
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">outgoing_mail</span>
+<span class="font-title-md text-title-md text-on-surface">Kirim Ulang Tautan Unduhan Manual</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeManualResendModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Pilih ID Pesanan lunas untuk membuat ulang signed token dan mengirimkannya ke alamat email tamu yang diminta secara manual.
+        </p>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Cari ID Pesanan Terdaftar:</label>
+<input class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg text-body-sm text-on-surface focus:outline-none" placeholder="Contoh: #EVR-DIG-2026-1048" type="text" value="#EVR-DIG-2026-1049">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Email Penerima Baru:</label>
+<input class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg text-body-sm text-on-surface focus:outline-none" placeholder="nama@email.com" type="email" value="sarah.amanda@gmail.com">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Catatan Internal / Tiket Bantuan:</label>
+<input class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg text-body-sm text-on-surface focus:outline-none" placeholder="Contoh: Permintaan via DM Instagram pembeli salah ketik surel" type="text">
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span>Sistem akan mencatat log pengiriman ini ke audit trail sistem backoffice.</span>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-body-sm" onclick="closeManualResendModal()" type="button">
+            Batal
+          </button>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-md text-body-sm flex items-center gap-1 shadow-sm" onclick="executeModalResend()" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+            Kirimkan Tautan
+          </button>
+</div>
+</div>
+</div>
+</div><div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-space-md hidden" id="midtransConfirmModal" onclick="if(event.target===this) closeMidtransModal()"><div class="bg-surface-container-lowest max-w-xl w-full rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200 border border-surface-container"><div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[22px]">verified</span><div><span class="font-title-md text-title-md text-on-surface block leading-tight">Konfirmasi &amp; Verifikasi Transaksi Midtrans</span><span class="font-label-sm text-label-sm text-on-surface-variant">Snap / Webhook Real-time Diagnostic</span></div></div><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold" id="modalPaymentBadge">Pending Snap</span><button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container transition-colors" onclick="closeMidtransModal()" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div></div><div class="p-space-lg flex flex-col gap-space-md max-h-[80vh] overflow-y-auto"><div class="p-space-md rounded-lg bg-surface-container-low border border-surface-container"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold block mb-space-xs">Rincian Pesanan &amp; Checkout Tamu</span><div class="grid grid-cols-2 gap-x-4 gap-y-2 text-body-sm"><div class="flex flex-col"><span class="text-on-surface-variant font-label-sm text-label-sm">ID Pesanan:</span><span class="font-title-md text-primary font-mono text-[14px]" id="modalOrderId">#EVR-DIG-2026-1047</span></div><div class="flex flex-col"><span class="text-on-surface-variant font-label-sm text-label-sm">Total Nominal:</span><span class="font-title-md text-on-surface font-semibold" id="modalAmount">Rp25.000</span></div><div class="flex flex-col"><span class="text-on-surface-variant font-label-sm text-label-sm">Pelanggan:</span><span class="font-title-md text-on-surface" id="modalCustomerName">Maya Kartika</span><span class="text-on-surface-variant font-label-sm" id="modalCustomerEmail">mayakartika@outlook.com</span></div><div class="flex flex-col"><span class="text-on-surface-variant font-label-sm text-label-sm">Produk Digital:</span><span class="font-title-md text-on-surface truncate" id="modalProductTitle">Retro Digicam Recipe Manual</span><span class="text-on-surface-variant font-label-sm" id="modalPaymentChannel">BCA VA (801129983719)</span></div></div></div><div class="p-space-md rounded-lg bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between mb-1"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Status Gateway Midtrans API</span><button class="text-primary hover:underline text-label-sm font-title-md inline-flex items-center gap-1" id="btnSyncMidtransApi" onclick="simulateMidtransApiCheck()" type="button"><span class="material-symbols-outlined text-[14px]">sync</span><span>Cek Status Terkini API Midtrans</span></button></div><div class="flex justify-between items-center text-body-sm"><span class="text-on-surface-variant font-label-sm text-label-sm">Midtrans TX ID:</span><span class="font-mono text-label-sm text-on-surface select-all font-semibold" id="modalMidtransTxId">midtrans-evarti-8839219401</span></div><div class="flex justify-between items-center text-body-sm"><span class="text-on-surface-variant font-label-sm text-label-sm">Tipe Pembayaran:</span><span class="text-label-sm font-title-md text-on-surface">Bank Transfer (BCA Virtual Account)</span></div><div class="flex justify-between items-center text-body-sm"><span class="text-on-surface-variant font-label-sm text-label-sm">Status Terkini:</span><span class="text-label-sm font-title-md text-secondary" id="modalGatewayStatusText">201 - Pending Payment Notification</span></div><div class="flex justify-between items-center text-body-sm"><span class="text-on-surface-variant font-label-sm text-label-sm">Signature SHA512:</span><span class="inline-flex items-center gap-1 font-label-sm text-tertiary bg-tertiary-fixed/40 px-1.5 py-0.5 rounded font-semibold"><span class="material-symbols-outlined text-[13px]">verified</span>Valid &amp; Verified</span></div></div><div class="flex flex-col gap-space-sm pt-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Pilihan Aksi Kurator Admin</span><label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low border border-surface-container cursor-pointer hover:bg-surface-container transition-colors"><input checked="" class="mt-1 text-primary focus:ring-0 rounded" id="overrideSettlementCheck" type="checkbox"><div class="flex flex-col"><span class="font-title-md text-body-sm text-on-surface font-semibold">Tandai Pembayaran Lunas (Manual Override / Force Settlement)</span><span class="font-body-sm text-on-surface-variant text-[12px]">Gunakan jika pembeli telah mengirimkan bukti transfer manual atau status Midtrans belum tersinkronisasi webhook.</span></div></label><label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low border border-surface-container cursor-pointer hover:bg-surface-container transition-colors"><input checked="" class="mt-1 text-primary focus:ring-0 rounded" id="autoDispatchTokenCheck" type="checkbox"><div class="flex flex-col"><span class="font-title-md text-body-sm text-on-surface font-semibold">Picu Kirim Email Tautan Unduhan Otomatis (FR-2.3)</span><span class="font-body-sm text-on-surface-variant text-[12px]">Buat signed download token 72 jam (3x kuota) dan kirimkan langsung via SMTP Relay.</span></div></label></div><div class="hidden p-space-sm rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-space-xs" id="modalSuccessBanner"><span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span><span>Status pesanan berhasil diperbarui menjadi Settlement &amp; email secure download link telah dikirimkan!</span></div></div><div class="px-space-lg py-space-md bg-surface-container-low border-t border-surface-container flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-tertiary">security</span>Audit Trail Logger Aktif</span><div class="flex items-center gap-space-sm"><button class="px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-body-sm transition-colors" onclick="closeMidtransModal()" type="button">Batal / Tutup</button><button class="px-space-lg py-space-sm rounded-lg bg-primary-container hover:bg-primary text-on-primary font-title-md text-body-sm flex items-center gap-1.5 shadow-sm transition-colors" id="btnSubmitMidtransConfirm" onclick="confirmMidtransSettlement()" type="button"><span class="material-symbols-outlined text-[18px]">verified</span><span>Konfirmasi &amp; Rilis Tautan Unduh</span></button></div></div></div></div>
+<!-- Client-side Interactive Behaviors Script -->
+<script>
+    function selectOrder(orderId) {
+      const el = document.getElementById('inspectedOrderId');
+      if (el) {
+        el.innerText = '#' + orderId;
+      }
+      
+      const emailField = document.getElementById('resendRecipientEmail');
+      if (orderId === 'EVR-DIG-2026-1048' && emailField) {
+        emailField.value = 'dimas.setia@yahoo.com';
+      } else if (orderId === 'EVR-DIG-2026-1047' && emailField) {
+        emailField.value = 'mayakartika@outlook.com';
+      } else if (orderId === 'EVR-DIG-2026-1044' && emailField) {
+        emailField.value = 'rizky.r@gmail.com';
+      } else if (emailField) {
+        emailField.value = 'sarah.amanda@gmail.com';
+      }
+      
+      // Hide prior success alert
+      const alert = document.getElementById('resendSuccessAlert');
+      if (alert) alert.classList.add('hidden');
+    }
+
+    function triggerQuickResend(email, orderId) {
+      selectOrder(orderId.replace('#', ''));
+      const emailField = document.getElementById('resendRecipientEmail');
+      if (emailField) emailField.value = email;
+      
+      // Focus on resend area
+      emailField.focus();
+      emailField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetDownloadQuota(orderId) {
+      alert('Kuota unduhan untuk ' + orderId + ' telah ditambahkan +2 unduhan (Status: Aktif).');
+    }
+
+    function copyDownloadLink() {
+      const link = "https://evarti.id/download?token=tok_live_7fa83b9c02e190ba32ff881";
+      navigator.clipboard.writeText(link).then(() => {
+        const btnText = document.getElementById('copyBtnText');
+        if (btnText) {
+          btnText.innerText = 'Tersalin!';
+          setTimeout(() => {
+            btnText.innerText = 'Salin';
+          }, 2000);
+        }
+      });
+    }
+
+    function handleResendForm(event) {
+      event.preventDefault();
+      const sendBtn = document.getElementById('sendResendBtn');
+      const alert = document.getElementById('resendSuccessAlert');
+      
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Mengirim via SMTP...';
+      }
+
+      setTimeout(() => {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">send</span> Kirimkan Email Tautan Sekarang';
+        }
+        if (alert) {
+          alert.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function openManualResendModal() {
+      const modal = document.getElementById('manualResendModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeManualResendModal() {
+      const modal = document.getElementById('manualResendModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function executeModalResend() {
+      alert('Tautan baru telah dibuat dan dikirimkan ke email tujuan via background worker SMTP.');
+      closeManualResendModal();
+    }
+  </script>
+</div></main></div>
+
+</body></html>

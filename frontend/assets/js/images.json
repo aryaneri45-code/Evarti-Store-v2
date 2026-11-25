@@ -1,0 +1,47 @@
+{
+  "home": [
+    "/assets/img/home-0.webp",
+    "/assets/img/home-1.webp",
+    "/assets/img/home-2.webp",
+    "/assets/img/home-3.webp",
+    "/assets/img/home-4.webp",
+    "/assets/img/home-5.webp",
+    "/assets/img/home-6.webp",
+    "/assets/img/home-7.webp",
+    "/assets/img/home-8.webp"
+  ],
+  "product": [
+    "/assets/img/product-0.webp",
+    "/assets/img/product-1.webp",
+    "/assets/img/product-2.webp",
+    "/assets/img/product-3.webp",
+    "/assets/img/product-4.webp",
+    "/assets/img/product-5.webp",
+    "/assets/img/product-6.webp",
+    "/assets/img/product-7.webp",
+    "/assets/img/product-8.webp"
+  ],
+  "event": [
+    "/assets/img/event-0.webp",
+    "/assets/img/event-1.webp",
+    "/assets/img/event-2.webp",
+    "/assets/img/event-3.webp"
+  ],
+  "service": [
+    "/assets/img/service-0.webp",
+    "/assets/img/service-1.webp",
+    "/assets/img/service-2.webp",
+    "/assets/img/service-3.webp"
+  ],
+  "mobile": [
+    "/assets/img/mobile-0.webp",
+    "/assets/img/mobile-1.webp",
+    "/assets/img/mobile-2.webp",
+    "/assets/img/mobile-3.webp",
+    "/assets/img/mobile-4.webp",
+    "/assets/img/mobile-5.webp",
+    "/assets/img/mobile-6.webp",
+    "/assets/img/mobile-7.webp",
+    "/assets/img/mobile-8.webp"
+  ]
+}

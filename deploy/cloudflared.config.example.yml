@@ -1,0 +1,7 @@
+# Ganti UUID, credentials-file dan hostname dengan nilai milik pengelola.
+tunnel: YOUR-TUNNEL-UUID
+credentials-file: /etc/cloudflared/YOUR-TUNNEL-UUID.json
+ingress:
+  - hostname: store.example.com
+    service: http://localhost:3000
+  - service: http_status:404
