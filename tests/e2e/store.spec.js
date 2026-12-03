@@ -29,6 +29,10 @@ test("home preview, category filters, cart persistence and honest checkout", asy
   await expect(featured.getByRole("article")).toHaveCount(3);
   await expect(featured.getByRole("link", { name: /Olive Base Rp/ })).toHaveAttribute("href", "/detail-produk.html?slug=olive-base");
   await expect(featured.getByRole("link", { name: "Beli Olive Base di Lynk.id" })).toHaveAttribute("href", "https://lynk.id/evartipreset/MkJ2Pvv");
+  const toneLab = page.getByRole("region", { name: /Sentuhan Halus Analog/ });
+  await toneLab.getByRole("slider").fill("65");
+  await expect(toneLab.locator(".compare")).toHaveCSS("--split", "65%");
+  await expect(page.getByRole("region", { name: "Cara Membeli Preset" })).toContainText("Beli di Lynk.id");
   const menuToggle = page.getByRole("button", {name: "Buka menu", exact: true});
   if (await menuToggle.isVisible()) {
     await menuToggle.click();
@@ -42,8 +46,11 @@ test("home preview, category filters, cart persistence and honest checkout", asy
   await expect(page.locator(".compare")).toHaveCSS("--split", "70%");
   const cards = page.locator("#product-grid article");
   await expect(cards).toHaveCount(39);
+  const presetSidebar = page.getByRole("complementary", { name: "Kategori" });
   for (const [type, count] of [["Single Preset", 22], ["Special Bundle", 3], ["Preset Pack", 14]]) {
-    await page.getByRole("button", { name: type, exact: true }).click();
+    const filter = presetSidebar.getByRole("button", { name: type, exact: true });
+    await filter.click();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
     await expect(cards).toHaveCount(count);
   }
   const presetSearch = page.getByRole("searchbox", {name: "Cari preset Lightroom", exact: true});
@@ -70,12 +77,13 @@ test("home preview, category filters, cart persistence and honest checkout", asy
   await expect(page.getByRole("link", { name: "Lihat ulasan di Lynk.id" })).toHaveAttribute("href", "https://lynk.id/evartipreset/dD7AYK5");
   await ready(page, "/produk-digital.html");
   await expect(page.locator("#product-grid article")).toHaveCount(3);
+  await expect(page.getByRole("region", { name: "Bagaimana Cara Kerjanya?" }).locator(".step .icon-tile svg")).toHaveCount(3);
   await expect(page.locator("#product-grid .product-meta").filter({hasText: "Preset Lightroom"})).toHaveCount(0);
   await expect(page.getByRole("button", {name: "Preset Lightroom", exact: true})).toHaveCount(0);
   await page.getByRole("searchbox", {name: "Cari produk digital", exact: true}).fill("Olive Preset");
   await expect(page.locator("#product-grid article")).toHaveCount(0);
   await page.getByRole("searchbox", {name: "Cari produk digital", exact: true}).fill("");
-  await page
+  await page.getByRole("complementary", { name: "Kategori" })
     .getByRole("button", { name: "iPhone Setting PDF", exact: true })
     .click();
   await expect(page.locator("#product-grid article")).toHaveCount(1);
@@ -122,9 +130,15 @@ test("each home gallery photo opens its own description", async ({ page }) => {
   const descriptions = new Set();
   await expect(hero).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(tiles).toHaveCount(9);
+  if (await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
+    for (const tile of await tiles.all()) {
+      await tile.hover();
+      await expect(tile).toHaveCSS("--hero-split", "50%");
+    }
+  }
   for (const tile of await tiles.all()) {
     const title = (await tile.getAttribute("aria-label")).replace("Lihat foto ", "");
-    const image = await tile.locator("img").getAttribute("src");
+    const image = await tile.locator("img").first().getAttribute("src");
     await tile.click();
     const dialog = page.getByRole("dialog", { name: title, exact: true });
     await expect(dialog.getByRole("img", { name: title, exact: true })).toHaveAttribute("src", image);
@@ -137,15 +151,53 @@ test("each home gallery photo opens its own description", async ({ page }) => {
   }
   expect(descriptions.size).toBe(9);
   const first = tiles.first();
+  // Keyboard navigation activates the same split preview as a mouse.
+  await hero.getByRole("link", { name: "Jelajahi Preset" }).focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(tiles.last()).toHaveCSS("--hero-split", "50%");
   await first.focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Cahaya dari Jendela" });
   await expect(dialog).toBeVisible();
+  await dialog.getByRole("slider").fill("70");
+  await expect(dialog.locator(".compare")).toHaveCSS("--split", "70%");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(first).toBeFocused();
   await hero.getByRole("link", { name: "Jelajahi Preset" }).click();
   await expect(page).toHaveURL(/preset-lightroom\.html$/);
+});
+test("home carousels loop to the left and respect reduced motion", async ({ page }) => {
+  await ready(page, "/");
+  for (const [title, railId] of [["Preset Pilihan", "home-preset-rail"], ["Ulasan Preset", "home-review-rail"]]) {
+    const section = page.getByRole("region", { name: title });
+    const rail = section.locator("#" + railId);
+    const scrollPosition = () => rail.evaluate((element) => element.scrollLeft);
+    await expect(section.getByRole("button", { name: /Sebelumnya|Berikutnya|Jeda putaran|Putar otomatis/ })).toHaveCount(0);
+    await rail.scrollIntoViewIfNeeded();
+    const start = await scrollPosition();
+    await expect.poll(scrollPosition).toBeGreaterThan(start + 8);
+    await rail.evaluate((element) => {
+      const firstCard = element.firstElementChild.getBoundingClientRect();
+      const firstCopy = element.querySelector("[data-carousel-copy]").getBoundingClientRect();
+      element.scrollLeft = firstCopy.left - firstCard.left - 12;
+    });
+    await expect.poll(scrollPosition).toBeLessThan(100);
+    const wrapped = await scrollPosition();
+    await expect.poll(scrollPosition).toBeGreaterThan(wrapped + 8);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const rail = page.locator("#home-preset-rail");
+  await rail.scrollIntoViewIfNeeded();
+  expect(await rail.evaluate(async (element) => {
+    const initial = element.scrollLeft;
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    return element.scrollLeft - initial;
+  })).toBe(0);
+  await expect(rail.locator("[data-carousel-copy]").first()).toBeHidden();
+  await rail.evaluate((element) => { element.scrollLeft = 100; });
+  expect(await rail.evaluate((element) => element.scrollLeft)).toBe(100);
 });
 test("home shows Lynk review summaries and a local Instagram preview", async ({ page }) => {
   await page.route("**/api/catalog", async (route) => {
@@ -156,8 +208,9 @@ test("home shows Lynk review summaries and a local Instagram preview", async ({ 
   });
   await ready(page, "/");
   const testimonials = page.getByRole("region", { name: "Ulasan Preset" });
-  await expect(testimonials.locator("figcaption")).toHaveCount(3);
-  await expect(testimonials.locator("figcaption").first()).toContainText("Ringkasan ulasan Lynk.id");
+  const captions = testimonials.getByRole("figure").locator("figcaption");
+  await expect(captions).toHaveCount(3);
+  await expect(captions.first()).toContainText("Ringkasan ulasan Lynk.id");
 
   const instagram = page.getByRole("region", { name: "Instagram Evarti" });
   await expect(instagram.getByText(/Contoh feed/)).toBeVisible();

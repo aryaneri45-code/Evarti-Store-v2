@@ -26,6 +26,8 @@ export const localToday = () =>
   new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
 const paths = {
   arrow: "M5 12h14m-6-6 6 6-6 6",
+  creditCard: "M3 5h18v14H3V5Zm0 5h18M7 15h3",
+  book: "M12 6a11 11 0 0 0-9-2v15a11 11 0 0 1 9 2 11 11 0 0 1 9-2V4a11 11 0 0 0-9 2Zm0 0v15",
   camera:
     "M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
   bag: "M6 7h12l2 14H4L6 7Zm3 0V5a3 3 0 0 1 6 0v2",

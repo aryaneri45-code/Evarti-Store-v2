@@ -23,6 +23,7 @@ import {
   shell,
   productCard,
   featuredPresetCard,
+  wireCarousel,
   productPrice,
   lynkPurchaseLink,
   compare,
@@ -127,10 +128,41 @@ const sampleTestimonials = [
   },
 ];
 const homePhotos = new Map([...heroPhotos, ...instagramPhotos].map((photo) => [photo.image, photo]));
-const homePhotoButton = (photo, imageAttributes = "") =>
-  `<button class="home-photo" type="button" data-home-photo="${photo.image}" aria-label="Lihat foto ${esc(photo.title)}" aria-haspopup="dialog">
+const homePhotoButton = (photo, imageAttributes = "", tonePreview = false) =>
+  `<button class="home-photo${tonePreview ? " hero-photo" : ""}" type="button" data-home-photo="${photo.image}" aria-label="Lihat foto ${esc(photo.title)}" aria-haspopup="dialog">
     <img src="/assets/img/${photo.image}.webp" alt="" decoding="async" ${imageAttributes}>
+    ${tonePreview ? `
+      <img class="hero-photo-before" src="/assets/img/${photo.image}.webp" alt="" decoding="async">
+      <span class="hero-photo-split" aria-hidden="true"></span>
+      <span class="hero-photo-labels" aria-hidden="true"><span>Before</span><span>After</span></span>` : ""}
   </button>`;
+const toneLab = () => `<section class="section tone-lab" aria-labelledby="tone-lab-title">
+  <div class="container compare-home-inner">
+    <div class="compare-text">
+      <h2 id="tone-lab-title">Sentuhan Halus Analog<br><i>Dalam Hitungan Detik.</i></h2>
+      <p>Bandingkan tampilan monokrom dengan simulasi tone hangat.</p>
+    </div>
+    ${compare()}
+  </div>
+</section>`;
+function presetPurchaseGuide() {
+  const presets = data.products.filter(isLightroomPreset);
+  return `<section class="home-buy-guide" aria-labelledby="home-buy-title">
+    <div class="container">
+      <div class="home-buy-intro">
+        <span class="icon-tile">${icon("bag")}</span>
+        <div>
+          <h2 id="home-buy-title">Cara Membeli Preset</h2>
+          <p>Buka detail preset untuk melihat contoh hasil, isi paket, dan kompatibilitas Lightroom.</p>
+          ${presets.some((preset) => preset.checkoutUrl) ? '<p>Pilih “Beli di Lynk.id” untuk melanjutkan pembelian di toko Evarti di Lynk.id.</p>' : ""}
+          ${presets.some((preset) => !preset.checkoutUrl) ? '<p>Untuk preset dengan tombol “Tambah”, masukkan ke keranjang dan lanjutkan checkout di Evarti. Tautan unduhan dikirim ke email setelah pembayaran terverifikasi.</p>' : ""}
+        </div>
+      </div>
+      <a class="text-link" href="/preset-lightroom.html">Lihat koleksi preset ${icon("arrow")}</a>
+    </div>
+  </section>`;
+}
+
 function renderProductCatalog(presetOnly) {
   const title = presetOnly
     ? "Preset Lightroom.<br><i>Warnai Setiap Ceritamu.</i>"
@@ -139,7 +171,7 @@ function renderProductCatalog(presetOnly) {
     ? "Temukan preset satuan, paket satu seri, dan bundel khusus. Lihat contoh hasil dan isi paket sebelum memilih presetmu."
     : "Panduan warna iPhone, pengaturan kamera, dan resep tone digicam. Pelajari formula yang pas untuk foto sehari-hari melalui panduan digital pilihan Evarti.";
   const searchLabel = presetOnly ? "Cari preset Lightroom" : "Cari produk digital";
-  const placeholder = presetOnly ? "Cari preset Lightroom…" : "Cari panduan atau formula warna…";
+  const placeholder = presetOnly ? "Cari preset…" : "Cari panduan…";
   const collection = data.products.filter((product) => isLightroomPreset(product) === presetOnly);
   const categories = presetOnly
     ? ["Semua", ...presetTypes]
@@ -148,18 +180,36 @@ function renderProductCatalog(presetOnly) {
   main.innerHTML = heading(title, description,
     presetOnly ? "KOLEKSI EVARTI PRESET" : "DIGITAL GUIDES · FORMULA & INSPIRASI",
     presetOnly ? "Preset Lightroom" : "Produk Digital") + `
-    <section class="filter-bar"><div class="container filter-inner">
-      <div class="filters" role="group" aria-label="${presetOnly ? "Jenis preset" : "Kategori produk"}">${categories.map((name) => `<button class="filter" type="button" data-category="${esc(name)}" aria-pressed="${name === category}">${esc(name)}</button>`).join("")}</div>
-      <label class="sort">Urutkan: <select id="sort"><option value="default">Pilihan Atelier</option><option value="low">Harga Terendah</option><option value="high">Harga Tertinggi</option><option value="name">Nama A–Z</option></select></label>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="catalog-meta"><div><h2>${presetOnly ? "Koleksi Preset Lightroom" : "Katalog Karya Digital"} <span class="pill" id="result-count" aria-live="polite"></span></h2></div><label class="catalog-search">${icon("search")}<input id="catalog-search" type="search" placeholder="${placeholder}" aria-label="${searchLabel}" value="${esc(params.get("q") || "")}"></label></div>
-      <div class="grid three" id="product-grid"></div>
-    </div></section>
-    ${presetOnly ? `<section class="section soft"><div class="container"><div class="compare-home-inner"><div class="compare-text"><span class="eyebrow">INTERACTIVE TONE LAB</span><h2>Sentuhan Halus Analog<br><i>Dalam Hitungan Detik.</i></h2><p>Jelajahi karakter warna yang hangat. Cek isi paket dan kompatibilitas Lightroom sebelum memilih presetmu.</p></div>${compare()}</div></div></section>` : ""}
-    ${presetOnly
-      ? `<section class="section"><div class="container"><h2>Cara Membeli Preset</h2><p>Ikuti tombol pembelian di halaman detail preset. Tombol “Beli di Lynk.id” membuka halaman produk di toko Evarti yang aktif.</p></div></section>`
-      : `<section class="section"><div class="container center"><span class="eyebrow">ALUR PEMBELIAN AMAN</span><h2>Bagaimana Cara Kerjanya?</h2><p>Tiga langkah untuk mulai meracik warna. Semua pembelian dilakukan sebagai tamu.</p><div class="grid three steps"><article class="step"><h3>Pembayaran Midtrans</h3><p>Isi data checkout dan alamat email dengan benar, lalu pilih metode pembayaran yang tersedia.</p></article><article class="step"><h3>Tautan Melalui Email</h3><p>Setelah pembayaran terverifikasi, tautan unduhan dikirim ke email yang kamu isi saat checkout.</p></article><article class="step"><h3>Baca & Praktikkan</h3><p>Simpan panduan dan praktikkan formula warna pada fotomu. Tautan berlaku 48 jam dengan 3 kali unduhan.</p></article></div></div></section>`}`;
+    <section class="section catalog-section" aria-labelledby="catalog-title">
+      <div class="container catalog-layout">
+        <aside class="catalog-sidebar" aria-labelledby="catalog-category-title">
+          <h2 id="catalog-category-title">Kategori</h2>
+          <div class="filters" role="group" aria-label="${presetOnly ? "Jenis preset" : "Kategori produk"}">
+            ${categories.map((name) => `<button class="filter" type="button" data-category="${esc(name)}" aria-pressed="${name === category}" aria-controls="product-grid">${esc(name)}</button>`).join("")}
+          </div>
+          <label class="catalog-search">${icon("search")}<input id="catalog-search" type="search" placeholder="${placeholder}" aria-label="${searchLabel}" value="${esc(params.get("q") || "")}"></label>
+        </aside>
+        <div class="catalog-results">
+          <div class="catalog-meta">
+            <div><h2 id="catalog-title">${presetOnly ? "Koleksi Preset Lightroom" : "Katalog Karya Digital"}</h2><p id="result-count" aria-live="polite"></p></div>
+            <label class="sort">Urutkan <select id="sort"><option value="default">Pilihan Atelier</option><option value="low">Harga Terendah</option><option value="high">Harga Tertinggi</option><option value="name">Nama A–Z</option></select></label>
+          </div>
+          <div class="grid three" id="product-grid"></div>
+        </div>
+      </div>
+    </section>
+    ${presetOnly ? toneLab() : `
+      <section class="section digital-steps" aria-labelledby="digital-steps-title">
+        <div class="container center">
+          <h2 id="digital-steps-title">Bagaimana Cara Kerjanya?</h2>
+          <p>Semua pembelian dilakukan sebagai tamu.</p>
+          <div class="grid three steps">
+            <article class="step"><span class="icon-tile">${icon("creditCard")}</span><h3>Pembayaran Midtrans</h3><p>Isi data checkout dan alamat email dengan benar, lalu pilih metode pembayaran yang tersedia.</p></article>
+            <article class="step"><span class="icon-tile">${icon("mail")}</span><h3>Tautan Melalui Email</h3><p>Setelah pembayaran terverifikasi, tautan unduhan dikirim ke email yang kamu isi saat checkout.</p></article>
+            <article class="step"><span class="icon-tile">${icon("book")}</span><h3>Baca &amp; Praktikkan</h3><p>Simpan panduan dan praktikkan formula warna pada fotomu. Tautan berlaku 48 jam dengan 3 kali unduhan.</p></article>
+          </div>
+        </div>
+      </section>`}`;
   const draw = () => {
     const query = $("#catalog-search").value.toLowerCase().trim();
     let products = collection.filter((product) =>
@@ -173,7 +223,7 @@ function renderProductCatalog(presetOnly) {
     if (sort === "name") products.sort((a, b) => a.name.localeCompare(b.name));
     $("#product-grid").innerHTML = products.map(productCard).join("") ||
       empty(presetOnly ? "Preset belum ditemukan" : "Panduan belum ditemukan", "Coba kata kunci lain untuk menjelajahi koleksi ini.");
-    $("#result-count").textContent = products.length + " Koleksi Tersedia";
+    $("#result-count").textContent = `${products.length} ${presetOnly ? "preset" : "panduan"}`;
   };
   $$("[data-category]").forEach((button) => button.onclick = () => {
     category = button.dataset.category;
@@ -194,12 +244,12 @@ const renderers = {
           <figure class="hero-gallery">
             <div class="hero-photo-grid">
               ${heroPhotos.map((photo, index) =>
-                homePhotoButton(photo, index === 0 ? 'fetchpriority="high"' : "")).join("")}
+                homePhotoButton(photo, index === 0 ? 'fetchpriority="high"' : "", true)).join("")}
             </div>
-            <figcaption>Pilih foto untuk melihat detailnya.</figcaption>
+            <figcaption>Pilih foto untuk mencoba perbandingan warna.</figcaption>
           </figure>
           <div class="hero-intro">
-            <h1 id="hero-title">Abadikan Cerita.<br>Temukan Warnamu.</h1>
+            <h1 id="hero-title">Abadikan Cerita.<br><i>Temukan Warnamu.</i></h1>
             <p>Preset Lightroom dan panduan warna.</p>
             <a class="button outline" href="/preset-lightroom.html">Jelajahi Preset</a>
           </div>
@@ -212,16 +262,17 @@ const renderers = {
             <a class="text-link" href="/preset-lightroom.html">Semua preset ${icon("arrow")}</a>
           </div>
           ${featuredPresets.length
-            ? `<div class="home-preset-grid">${featuredPresets.map(featuredPresetCard).join("")}</div>`
+            ? `<div class="home-carousel" id="home-preset-rail">${featuredPresets.map(featuredPresetCard).join("")}</div>`
             : `<p>Koleksi preset pilihan segera hadir.</p>`}
         </div>
       </section>
+      ${toneLab()}
       <section class="home-testimonials" aria-labelledby="home-testimonials-title">
         <div class="container">
           <div class="home-section-head">
             <h2 id="home-testimonials-title">${reviewedPresets.length ? "Ulasan Preset" : "Contoh Testimoni"}</h2>
           </div>
-          <div class="home-testimonial-grid">
+          <div class="home-carousel" id="home-review-rail">
             ${reviewedPresets.length
               ? reviewedPresets.map((p) => `
                 <figure class="home-testimonial">
@@ -236,13 +287,14 @@ const renderers = {
           </div>
         </div>
       </section>
+      ${presetPurchaseGuide()}
       <section class="home-explore" id="explore" aria-labelledby="home-explore-title">
         <div class="container">
           <h2 id="home-explore-title">Jelajahi Evarti</h2>
           <ul>
-            <li><a href="/produk-digital.html"><span><strong>Produk Digital</strong><small>Panduan iPhone dan resep warna digicam</small></span>${icon("arrow")}</a></li>
-            ${data.evartiGoesToEnabled ? `<li><a href="/evarti-goes-to.html"><span><strong>Evarti Goes To</strong><small>Layanan untuk acara di Yogyakarta</small></span>${icon("arrow")}</a></li>` : ""}
-            <li><a href="/layanan-tambahan.html"><span><strong>Layanan Tambahan</strong><small>Cetak foto, dokumentasi, dan perlengkapan</small></span>${icon("arrow")}</a></li>
+            <li><a href="/produk-digital.html"><span class="icon-tile">${icon("book")}</span><span><strong>Produk Digital</strong><small>Panduan iPhone dan resep warna digicam</small></span>${icon("arrow", "explore-arrow")}</a></li>
+            ${data.evartiGoesToEnabled ? `<li><a href="/evarti-goes-to.html"><span class="icon-tile">${icon("pin")}</span><span><strong>Evarti Goes To</strong><small>Layanan untuk acara di Yogyakarta</small></span>${icon("arrow", "explore-arrow")}</a></li>` : ""}
+            <li><a href="/layanan-tambahan.html"><span class="icon-tile">${icon("camera")}</span><span><strong>Layanan Tambahan</strong><small>Cetak foto, dokumentasi, dan perlengkapan</small></span>${icon("arrow", "explore-arrow")}</a></li>
           </ul>
         </div>
       </section>
@@ -260,15 +312,21 @@ const renderers = {
           </div>
         </div>
       </section>`;
+    const presetRail = $("#home-preset-rail", main);
+    if (presetRail) wireCarousel(presetRail, 32);
+    wireCarousel($("#home-review-rail", main), 26);
     $$("[data-home-photo]", main).forEach((button) => {
       button.addEventListener("click", () => {
         const photo = homePhotos.get(button.dataset.homePhoto);
         button.focus({ preventScroll: true });
-        modal(photo.title, `
+        const dialog = modal(photo.title, `
           <figure class="home-photo-detail">
-            <img src="/assets/img/${photo.image}.webp" alt="${esc(photo.title)}">
+            ${button.classList.contains("hero-photo")
+              ? compare(`/assets/img/${photo.image}.webp`, { label: photo.title })
+              : `<img src="/assets/img/${photo.image}.webp" alt="${esc(photo.title)}">`}
             <figcaption>${esc(photo.description)}</figcaption>
           </figure>`);
+        wireCompare(dialog);
       });
     });
   },

@@ -157,6 +157,70 @@ export function featuredPresetCard(preset) {
       : `<button class="icon-button home-preset-add" type="button" aria-label="Tambah ${title} ke keranjang" data-add="${esc(preset.id)}">${icon("bag")}</button>`}
   </article>`;
 }
+export function wireCarousel(rail, pixelsPerSecond) {
+  const cards = [...rail.children];
+  if (cards.length < 2) return;
+  rail.classList.toggle("home-carousel-pair", cards.length === 2);
+  const copies = cards.map((card) => {
+    const copy = card.cloneNode(true);
+    copy.dataset.carouselCopy = "";
+    copy.setAttribute("aria-hidden", "true");
+    $$("a, button", copy).forEach((control) => { control.tabIndex = -1; });
+    // Mouse clicks still open the copied link without focusing the duplicate.
+    copy.addEventListener("mousedown", (event) => event.preventDefault());
+    return copy;
+  });
+  rail.append(...copies);
+
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const mouseHover = matchMedia("(hover: hover)");
+  let visible = false;
+  let frame = 0;
+  let previousTime = 0;
+  let loopWidth = 0;
+  let position = 0;
+  let lastOffset = 0;
+
+  const advance = (time) => {
+    frame = requestAnimationFrame(advance);
+    const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+    previousTime = time;
+    const offset = rail.scrollLeft;
+    if (offset !== lastOffset) {
+      position = Math.max(0, offset);
+      lastOffset = offset;
+      return;
+    }
+    if (loopWidth <= 0 || rail.matches(":focus-within, :active") ||
+        (mouseHover.matches && rail.matches(":hover")) || $("dialog[open]")) return;
+
+    // Reset at the identical set of cards so the strip keeps moving left.
+    position = (position + elapsed * pixelsPerSecond / 1000) % loopWidth;
+    rail.scrollLeft = position;
+    lastOffset = rail.scrollLeft;
+  };
+  const updateAnimation = () => {
+    if (visible && !motion.matches && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(advance);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+    }
+  };
+  const resize = new ResizeObserver(() => {
+    loopWidth = copies[0].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+  });
+  resize.observe(rail);
+  resize.observe(copies[0]);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateAnimation();
+  }).observe(rail);
+  motion.addEventListener("change", updateAnimation);
+  document.addEventListener("visibilitychange", updateAnimation);
+}
+
 export function compare(image = "/assets/img/mobile-1.webp", { crop, label } = {}) {
   const src = esc(image);
   const layer = (side, x) => `<div class="compare-panel ${side}" aria-hidden="true">
@@ -168,7 +232,7 @@ export function compare(image = "/assets/img/mobile-1.webp", { crop, label } = {
   return `<div class="compare-preview">
     <div class="compare${crop ? " compare-cropped" : ""}" ${cropStyle}>
       ${crop ? layer("after", crop.afterX) + layer("before", crop.beforeX) : `
-        <img class="after" src="${src}" alt="Pratinjau nuansa hangat setelah preset" width="800" height="600">
+        <img class="after" src="${src}" alt="${esc(label || "Pratinjau nuansa hangat setelah preset")}" width="800" height="600">
         <img class="before" src="${src}" alt="" aria-hidden="true" width="800" height="600">`}
       <span class="compare-label left" aria-hidden="true">Before</span>
       <span class="compare-label right" aria-hidden="true">After</span>
